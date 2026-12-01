@@ -21,51 +21,52 @@
    - Stufe 1: höchstens 6 Paare, damit alles ohne Scrollen auf das Handy passt.
    =================================================================== */
 const SPIEL={
-  titel:"Pt1000 und Messbrücke",                  // Spieltitel
+  titel:"Spannungsteiler und Maschenregel",       // Spieltitel
   fach:"Elektrotechnik",
-  untertitel:"Grundwerte · Teilspannungen · Brückenspannung",
+  untertitel:"Teilspannungen · Masche · Volt und Millivolt",
   datum:"2026-11-27",                            // Unterrichtsdatum
-  version:"Claude-Version · v1",                 // sichtbare Versionsmarke oben rechts
-  beispielkarten:["Abgeglichene Brücke","U_AB = 0 V"], // die zwei Mini-Karten auf der Kachel von Stufe 1
+  version:"Claude-Version · v2",                 // sichtbare Versionsmarke oben rechts
+  beispielkarten:["Größerer Widerstand","größere Teilspannung"], // die zwei Mini-Karten auf der Kachel von Stufe 1
 
   // Stufe 1: Paare zuordnen [linke Karte, passende Karte]
   paare:[
-    ["Pt1000","Temperatursensor aus Platin mit 1000 Ω bei 0 °C"],
-    ["Grundwerte","Widerstandswerte des Sensors für jede Temperatur"],
-    ["Temperatur steigt","Widerstand des Pt1000 nimmt zu"],
-    ["Brückenspannung U_AB","Spannung zwischen den Punkten A und B"],
-    ["Abgeglichene Brücke","U_AB = 0 V"],
-    ["Maschenregel","Summe aller Spannungen in einer Masche ist null"]
+    ["Spannungsteiler","zwei Widerstände in Reihe teilen die Spannung"],
+    ["Größerer Widerstand im Spannungsteiler","größere Teilspannung"],
+    ["Zwei gleiche Widerstände in Reihe","an jedem liegt die halbe Spannung"],
+    ["Masche","geschlossener Weg in einer Schaltung"],
+    ["Maschenregel","Summe aller Spannungen in einer Masche ist null"],
+    ["Spannung gegen den Umlaufsinn","negatives Vorzeichen in der Maschengleichung"]
   ],
 
   // Stufe 2: Zeilen mit Auswahllisten [Zeile, grauer Hinweis rechts (optional)]
   stufe2:[
-    ["Messbrücke aus der letzten Stunde: U = 0,2 V, R₁ = R₂ = R₄ = 1 kΩ, R₃ ist der Pt1000","Werte"],
-    ["Spannung U₁ am Widerstand R₁: [50,0 mV|*100 mV|200 mV]"],
-    ["Bei 0 °C hat der Pt1000 den Widerstand [0 Ω|100 Ω|*1000 Ω]"],
-    ["Bei 0 °C beträgt die Brückenspannung U_AB [*0 mV|100 mV|200 mV]","abgeglichen"],
-    ["Wird der Pt1000 wärmer, [sinkt|*steigt|bleibt] die Spannung U₃"],
-    ["Grundwerte: 20 °C: 1077,94 Ω · 30 °C: 1116,73 Ω. Der Widerstand 1097,35 Ω gehört zu [15 °C|*25 °C|35 °C]","Tabelle"],
-    ["Fehlersuche: Bei R₃ = 1250 Ω ist U₃ = 111,1 mV. Als Brückenspannung wurden 211,1 mV angegeben. Richtig ist U_AB = [*11,1 mV|111,1 mV|100 mV]","typischer Fehler"]
+    ["Spannungsteiler: R₁ = 100 Ω und R₂ = 300 Ω liegen in Reihe an U = 8 V","Werte"],
+    ["Die größere Teilspannung liegt an [R₁|*R₂]","größerer Widerstand"],
+    ["Spannung an R₁: U₁ = [*2,00 V|4,00 V|6,00 V]"],
+    ["Spannung an R₂: U₂ = [2,00 V|4,00 V|*6,00 V]"],
+    ["Wird R₂ größer, [sinkt|*steigt|bleibt] die Spannung U₂","R₁ bleibt gleich"],
+    ["Masche: Eine Spannungsquelle mit U = 9 V speist drei Widerstände in Reihe. An R₁ liegen 2 V, an R₂ liegen 4 V","Werte"],
+    ["An R₃ liegen [*3,00 V|6,00 V|15,0 V]","Maschenregel"],
+    ["Fehlersuche: 0,45 V wurden als 45 mV angegeben. Richtig sind [4,50 mV|*450 mV|4500 mV]","typischer Fehler"]
   ],
 
   // Stufe 3: Aufgaben mit Eingabefeldern (nur Zahlen eingeben, Einheit steht dahinter)
   stufe3:[
-    {gleichung:"Messbrücke: U = 0,2 V, R₁ = R₂ = R₄ = 1 kΩ, Pt1000 mit R₃ = 1500 Ω", schritte:["Spannung U₃ = {120} mV","Brückenspannung U_AB = {20} mV"], loesungen:[]},
-    {gleichung:"Grundwerte des Pt1000: 20 °C: 1077,94 Ω · 30 °C: 1116,73 Ω", schritte:["Zunahme des Widerstandes von 20 °C bis 30 °C (drei Stellen): {38,8} Ω","Zunahme je 1 °C (drei Stellen): {3,88} Ω"], loesungen:[]},
-    {gleichung:"Die Messbrücke ist abgeglichen", schritte:["Widerstand des Pt1000: R₃ = {1000} Ω","Temperatur am Pt1000: {0} °C"], loesungen:[]},
+    {gleichung:"Spannungsteiler: R₁ = 1,5 kΩ und R₂ = 4,5 kΩ liegen in Reihe an U = 5 V", schritte:["Spannung an R₁: U₁ = {1,25} V","Spannung an R₂: U₂ = {3,75} V"], loesungen:[]},
+    {gleichung:"Spannungsteiler: R₁ = 300 Ω und R₂ = 700 Ω liegen in Reihe an U = 0,5 V", schritte:["Spannung an R₁: U₁ = {150} mV","Spannung an R₂: U₂ = {350} mV"], loesungen:[]},
+    {gleichung:"Masche: Eine Spannungsquelle mit U = 24 V speist drei Widerstände in Reihe. An R₁ liegen 5 V, an R₂ liegen 7,5 V", schritte:["Spannung an R₃: U₃ = {11,5} V"], loesungen:[]},
     {gleichung:"Für Schnelle – Untersuchung im Heft (wird hier nicht automatisch geprüft)", schritte:[
-      "Fall 1: Pt1000 mit R₃ = 1250 Ω, Spannung U = 0,2 V. Berechnen Sie die Brückenspannung U_AB.",
-      "Fall 2: Dieselbe Messbrücke an U = 0,4 V. Berechnen Sie U_AB erneut.",
-      "Transfer: Wie hängt die Brückenspannung von der Spannung U ab? Begründen Sie im Heft.",
-      "Weiterführend: Welchen Nachteil hat eine größere Spannung U für den Sensor? Denken Sie an den Strom durch den Pt1000."
+      "Fall 1: R₁ = 200 Ω und R₂ = 300 Ω liegen in Reihe an U = 10 V. Geben Sie die Maschengleichung für den Umlauf im Uhrzeigersinn an.",
+      "Fall 2: Geben Sie die Maschengleichung für den Umlauf gegen den Uhrzeigersinn an.",
+      "Transfer: Was ändert der Umlaufsinn an der Gleichung und was am Ergebnis? Begründen Sie im Heft.",
+      "Weiterführend: Berechnen Sie U₁ und U₂. Mit Ihren Zahlen muss die Maschengleichung null ergeben."
     ], loesungen:[]}
   ],
 
   // Hilfetexte (Glühbirne) je Stufe
-  hilfe1:"Pt1000: Temperatursensor aus Platin, bei 0 °C genau 1000 Ω. Mit steigender Temperatur nimmt der Widerstand zu.\nGrundwerte: Tabelle mit dem Widerstand für jede Temperatur.\nBrückenspannung U_AB: Spannung zwischen den Punkten A und B. Bei der abgeglichenen Brücke ist U_AB = 0 V.",
-  hilfe2:"Linker Zweig: R₁ und R₂ sind gleich groß, an jedem liegt die halbe Spannung U.\nRechter Zweig: U₃ = R₃ · U / (R₃ + R₄). Wird R₃ größer, wird U₃ größer.\nMaschenregel: U_AB = U₃ − U₁.\nTabelle: Der gesuchte Wert liegt zwischen den beiden angegebenen Zeilen.",
-  hilfe3:"U₃ = R₃ · U / (R₃ + R₄), dabei 0,2 V = 200 mV.\nU_AB = U₃ − U₁ mit U₁ = 100 mV.\nZunahme: Differenz der beiden Tabellenwerte; für 1 °C durch die Zahl der Grad teilen.\nAbgeglichen: U_AB = 0 V, dann ist R₃ so groß wie R₄.\nGeben Sie nur die Zahl ein, die Einheit steht schon da. Komma oder Punkt sind beide möglich.\nFür Schnelle: Rechnung und Begründung ins Heft, Besprechung in der Sicherung."
+  hilfe1:"Spannungsteiler: Zwei Widerstände in Reihe teilen die Spannung. Durch beide fließt derselbe Strom, deshalb liegt am größeren Widerstand die größere Teilspannung.\nMasche: ein geschlossener Weg in einer Schaltung.\nMaschenregel: Die Summe aller Spannungen in einer Masche ist null. Spannungen in Richtung des Umlaufs zählen positiv, Spannungen gegen den Umlaufsinn negativ.",
+  hilfe2:"Spannungsteilerregel: U₁ = U · R₁ / (R₁ + R₂) und U₂ = U · R₂ / (R₁ + R₂).\nAm größeren Widerstand liegt die größere Teilspannung.\nMaschenregel: Die Spannungen an den Widerständen ergeben zusammen die Spannung der Quelle.\n1 V = 1000 mV.",
+  hilfe3:"Spannungsteilerregel: U₁ = U · R₁ / (R₁ + R₂) und U₂ = U · R₂ / (R₁ + R₂).\n0,5 V = 500 mV.\nMaschenregel: U₃ = U − U₁ − U₂.\nGeben Sie nur die Zahl mit drei Stellen ein (zum Beispiel 2,75 oder 480), die Einheit steht schon da. Komma oder Punkt sind beide möglich.\nFür Schnelle: Gleichungen, Rechnung und Begründung ins Heft, Besprechung in der Sicherung."
 };
 /* ======================= ENDE DES INHALTSBLOCKS ===================== */
 </script>

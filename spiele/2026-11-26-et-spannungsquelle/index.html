@@ -25,7 +25,7 @@ const SPIEL={
   fach:"Elektrotechnik",
   untertitel:"Quellenspannung · Klemmenspannung · Leerlauf und Kurzschluss",
   datum:"2026-11-26",                            // Unterrichtsdatum
-  version:"Claude-Version · v1",                 // sichtbare Versionsmarke oben rechts
+  version:"Claude-Version · v2",                 // sichtbare Versionsmarke oben rechts
   beispielkarten:["Leerlauf","I = 0 A, U = U₀"], // die zwei Mini-Karten auf der Kachel von Stufe 1
 
   // Stufe 1: Paare zuordnen [linke Karte, passende Karte]
@@ -51,7 +51,7 @@ const SPIEL={
 
   // Stufe 3: Aufgaben mit Eingabefeldern (nur Zahlen eingeben, Einheit steht dahinter)
   stufe3:[
-    {gleichung:"Mignonzelle: Quellenspannung U₀ = 1,5 V, Innenwiderstand 0,4 Ω, Lastwiderstand 4,6 Ω", schritte:["Strom I = {300} mA","Klemmenspannung U = {1,38} V"], loesungen:[]},
+    {gleichung:"Mignonzelle: Quellenspannung U₀ = 1,5 V, Innenwiderstand 0,4 Ω, Lastwiderstand 9,6 Ω", schritte:["Strom I = {150} mA","Klemmenspannung U = {1,44} V"], loesungen:[]},
     {gleichung:"Dieselbe Mignonzelle wird kurzgeschlossen", schritte:["Kurzschlussstrom: {3,75} A"], loesungen:[]},
     {gleichung:"Drei gleiche Zellen in Reihe, je U₀ = 1,55 V und Innenwiderstand 0,45 Ω", schritte:["Gesamte Quellenspannung: {4,65} V","Gesamter Innenwiderstand: {1,35} Ω"], loesungen:[]},
     {gleichung:"Für Schnelle – Untersuchung im Heft (wird hier nicht automatisch geprüft)", schritte:[

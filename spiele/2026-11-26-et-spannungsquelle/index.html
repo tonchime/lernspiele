@@ -25,7 +25,7 @@ const SPIEL={
   fach:"Elektrotechnik",
   untertitel:"Quellenspannung · Klemmenspannung · Leerlauf und Kurzschluss",
   datum:"2026-11-26",                            // Unterrichtsdatum
-  version:"Claude-Version · v2",                 // sichtbare Versionsmarke oben rechts
+  version:"Claude-Version · v3",                 // sichtbare Versionsmarke oben rechts
   beispielkarten:["Leerlauf","I = 0 A, U = U₀"], // die zwei Mini-Karten auf der Kachel von Stufe 1
 
   // Stufe 1: Paare zuordnen [linke Karte, passende Karte]
@@ -51,12 +51,12 @@ const SPIEL={
 
   // Stufe 3: Aufgaben mit Eingabefeldern (nur Zahlen eingeben, Einheit steht dahinter)
   stufe3:[
-    {gleichung:"Mignonzelle: Quellenspannung U₀ = 1,5 V, Innenwiderstand 0,4 Ω, Lastwiderstand 9,6 Ω", schritte:["Strom I = {150} mA","Klemmenspannung U = {1,44} V"], loesungen:[]},
+    {gleichung:"Mignonzelle: Quellenspannung U₀ = 1,5 V, Innenwiderstand 0,4 Ω, Laststrom I = 350 mA", schritte:["Spannungsfall am Innenwiderstand: {140} mV","Klemmenspannung U = {1,36} V"], loesungen:[]},
     {gleichung:"Dieselbe Mignonzelle wird kurzgeschlossen", schritte:["Kurzschlussstrom: {3,75} A"], loesungen:[]},
     {gleichung:"Drei gleiche Zellen in Reihe, je U₀ = 1,55 V und Innenwiderstand 0,45 Ω", schritte:["Gesamte Quellenspannung: {4,65} V","Gesamter Innenwiderstand: {1,35} Ω"], loesungen:[]},
     {gleichung:"Für Schnelle – Untersuchung im Heft (wird hier nicht automatisch geprüft)", schritte:[
-      "Fall 1: Zwei gleiche Zellen (je U₀ = 1,5 V, Innenwiderstand 0,4 Ω) in Reihe an einem Lastwiderstand von 5,2 Ω. Berechnen Sie Strom und Klemmenspannung.",
-      "Fall 2: Dieselben zwei Zellen parallel am selben Lastwiderstand. Berechnen Sie Strom und Klemmenspannung.",
+      "Fall 1: Zwei gleiche Zellen (je U₀ = 1,5 V, Innenwiderstand 0,4 Ω) in Reihe liefern einen Laststrom von 0,5 A. Berechnen Sie die Klemmenspannung.",
+      "Fall 2: Dieselben zwei Zellen parallel liefern zusammen 0,5 A. Berechnen Sie die Klemmenspannung.",
       "Transfer: Wann ist die Reihenschaltung sinnvoll, wann die Parallelschaltung? Begründen Sie im Heft.",
       "Weiterführend: Warum dürfen Zellen mit unterschiedlicher Quellenspannung nicht parallel geschaltet werden?"
     ], loesungen:[]}
@@ -65,7 +65,7 @@ const SPIEL={
   // Hilfetexte (Glühbirne) je Stufe
   hilfe1:"Quellenspannung U₀: Spannung im Leerlauf, es fließt kein Strom.\nKlemmenspannung U: Spannung an den Anschlüssen, wenn Strom fließt.\nAm Innenwiderstand fällt bei Belastung eine Spannung ab, die Energie wird zu Wärme.\nReihenschaltung von Spannungsquellen: größere Spannung. Parallelschaltung: größerer Strom.",
   hilfe2:"Spannungsfall am Innenwiderstand: Innenwiderstand mal Strom.\nKlemmenspannung: U = U₀ minus Spannungsfall am Innenwiderstand.\nLeerlauf: I = 0 A, also U = U₀.\nKurzschluss: Lastwiderstand 0 Ω, der Strom wird nur vom Innenwiderstand begrenzt: U₀ geteilt durch Innenwiderstand.\nReihenschaltung von Spannungsquellen: Die Quellenspannungen addieren sich.",
-  hilfe3:"Strom: U₀ geteilt durch (Lastwiderstand + Innenwiderstand).\nKlemmenspannung: Lastwiderstand mal Strom oder U₀ minus Innenwiderstand mal Strom.\nKurzschlussstrom: U₀ geteilt durch Innenwiderstand.\nReihenschaltung: Quellenspannungen und Innenwiderstände addieren sich.\n1 A = 1000 mA.\nGeben Sie nur die Zahl mit drei Stellen ein (zum Beispiel 2,75 oder 480), die Einheit steht schon da. Komma oder Punkt sind beide möglich.\nFür Schnelle: Rechnung und Begründung ins Heft, Besprechung in der Sicherung."
+  hilfe3:"Spannungsfall am Innenwiderstand: Innenwiderstand mal Strom.\nKlemmenspannung: U₀ minus Spannungsfall am Innenwiderstand.\nKurzschlussstrom: U₀ geteilt durch Innenwiderstand.\nReihenschaltung: Quellenspannungen und Innenwiderstände addieren sich.\n1 A = 1000 mA, 1 V = 1000 mV.\nGeben Sie nur die Zahl mit drei Stellen ein (zum Beispiel 2,75 oder 480), die Einheit steht schon da. Komma oder Punkt sind beide möglich.\nFür Schnelle: Rechnung und Begründung ins Heft, Besprechung in der Sicherung."
 };
 /* ======================= ENDE DES INHALTSBLOCKS ===================== */
 </script>

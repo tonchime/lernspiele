@@ -5,6 +5,7 @@ Interaktive Lernspiele für den Mathematikunterricht – direkt im Browser, ohne
 
 | Spiel | Unterrichtsdatum | Schülerlink |
 |---|---|---|
+| Steigung und Minus (Mathematik 11AI1: Gleichung und Steigung zuordnen, Werte auswählen, Werte berechnen; Einstieg vor AB 20 Schnittwinkel mit der Formel, nur Vorwissen: Steigung aus der Gleichung, Rechnen mit negativen Zahlen, Steigungswinkel; Claude-Version · v1, aus gemeinsamer Vorlage v8) | 07.12.2026 | https://tonchime.github.io/lernspiele/spiele/2026-12-07-schnittwinkel-formel/ |
 | Steigt oder fällt? (Mathematik 11AI1: Gleichung und Verlauf zuordnen, Werte auswählen, Werte berechnen; Einstieg vor AB 18 und AB 19 Orthogonale Geraden, nur Vorwissen zur Steigung mit Vorzeichen; Claude-Version · v1, aus gemeinsamer Vorlage v8) | 04.12.2026 | https://tonchime.github.io/lernspiele/spiele/2026-12-04-orthogonale-geraden/ |
 | Steigung bestimmen (Mathematik 11AI1: Steigungsdreieck und Steigung zuordnen, Steigung erkennen, Steigung berechnen; Einstieg vor AB 16 und AB 17 Steigungswinkel und Schnittwinkel; Claude-Version · v1, aus gemeinsamer Vorlage v8) | 30.11.2026 | https://tonchime.github.io/lernspiele/spiele/2026-11-30-schnittwinkel/ |
 | Reihen- und Parallelschaltung (Elektrotechnik: Ersatzwiderstand, Teilströme und Teilspannungen als Vorwissen vor der gemischten Schaltung; Claude-Version · v1, aus gemeinsamer Vorlage v8) | 23.11.2026 | https://tonchime.github.io/lernspiele/spiele/2026-11-23-et-ersatzwiderstand/ |

@@ -29,6 +29,9 @@ Interaktive Lernspiele für den Mathematikunterricht – direkt im Browser, ohne
 
 Jedes Spiel hat drei Stufen: Paare zuordnen, Lückentext mit Auswahl aus Liste, Lückentext zum Einschreiben.
 
+## Übungsseite Lineare Funktionen (Klassenarbeitsvorbereitung)
+Alle zehn Mathespiele zu linearen Funktionen vom 02.11. bis 07.12.2026 auf einer Seite, damit die SuS vor der Klassenarbeit üben können (wie die Übungssammlung zu den Termen): https://tonchime.github.io/lernspiele/lineare-funktionen/ (Ordner `lineare-funktionen/`, Claude-Version · v1). Die Seite verlinkt nur die vorhandenen Spiele unter `spiele/`; ein neues Spiel zum Thema wird dort als weitere Kachel ergänzt.
+
 ## Ablage
 - Das Spiel im Hauptverzeichnis (`index.html`) ist das Startspiel unter der Hauptadresse.
 - Zwei getrennte Fassungen: `index.html` im Hauptverzeichnis ist die Claude-Version (im Spiel oben als „Claude-Version“ gekennzeichnet); `chatgpt/index.html` ist die ChatGPT-Version und wird ausschließlich von ChatGPT bearbeitet. Keine Fassung überschreibt die andere.

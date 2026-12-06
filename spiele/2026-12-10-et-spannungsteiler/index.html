@@ -21,20 +21,20 @@
    - Stufe 1: höchstens 6 Paare, damit alles ohne Scrollen auf das Handy passt.
    =================================================================== */
 const SPIEL={
-  titel:"Spannungsteiler und Potenziometer",     // Spieltitel
+  titel:"Unbelasteter Spannungsteiler",          // Spieltitel
   fach:"Elektrotechnik",
-  untertitel:"Unbelasteter Spannungsteiler · Potenziometer · Verhältnis der Widerstände",
+  untertitel:"Spannungsteilerregel · Teilspannungen · Verhältnis der Widerstände",
   datum:"2026-12-10",                            // Unterrichtsdatum
-  version:"Claude-Version · v1",                 // sichtbare Versionsmarke oben rechts
-  beispielkarten:["Potenziometer","einstellbarer Widerstand"], // die zwei Mini-Karten auf der Kachel von Stufe 1
+  version:"Claude-Version · v2",                 // sichtbare Versionsmarke oben rechts
+  beispielkarten:["Festwiderstand","fester Wert"], // die zwei Mini-Karten auf der Kachel von Stufe 1
 
   // Stufe 1: Paare zuordnen [linke Karte, passende Karte]
   paare:[
     ["Spannungsteiler","Reihenschaltung, die eine Spannung teilt"],
     ["Teilspannung","Spannung an einem der Widerstände"],
-    ["Unbelasteter Spannungsteiler","am Ausgang ist kein Verbraucher angeschlossen"],
-    ["Potenziometer","einstellbarer Widerstand mit drei Anschlüssen"],
-    ["Schleifer","beweglicher Anschluss am Potenziometer"],
+    ["Unbelasteter Spannungsteiler","es ist kein Verbraucher angeschlossen"],
+    ["Festwiderstand","Widerstand mit einem festen Wert"],
+    ["Gleich große Widerstände","gleich große Teilspannungen"],
     ["Widerstände im Verhältnis 1 zu 3","Teilspannungen im Verhältnis 1 zu 3"]
   ],
 
@@ -45,9 +45,9 @@ const SPIEL={
     ["Teilspannung an R₂: U₂ = [10,5 V|15,0 V|*19,5 V]"],
     ["Am kleineren Widerstand liegt die [*kleinere|größere] Teilspannung","Verhältnis der Widerstände"],
     ["Werden beide Widerstände verdoppelt, sind die Teilspannungen danach [größer|kleiner|*gleich]","das Verhältnis bleibt"],
-    ["Potenziometer mit 20 kΩ an U = 10 V: Der Schleifer teilt es in R₁ = 13 kΩ und R₂ = 7 kΩ","Werte"],
-    ["Ausgangsspannung an R₂: U₂₀ = [*3,50 V|6,50 V|10,0 V]"],
-    ["Steht der Schleifer genau in der Mitte, liegt am Ausgang die [*halbe|ganze|keine] Spannung","beide Teile gleich groß"],
+    ["Unbelasteter Spannungsteiler: R₁ = 13 kΩ und R₂ = 7 kΩ liegen in Reihe an U = 10 V","Werte"],
+    ["Teilspannung an R₂: U₂ = [*3,50 V|6,50 V|10,0 V]"],
+    ["Ist R₂ viermal so groß wie R₁, dann ist U₂ [*viermal|doppelt|halb] so groß wie U₁","wie die Widerstände"],
     ["Fehlersuche: R₁ = 250 Ω und R₂ = 750 Ω liegen an U = 10 V. Für U₁ wurden 7,50 V angegeben. Richtig sind [*2,50 V|3,75 V|10,0 V]","typischer Fehler"]
   ],
 
@@ -55,7 +55,7 @@ const SPIEL={
   stufe3:[
     {gleichung:"Unbelasteter Spannungsteiler: R₁ = 1,6 kΩ und R₂ = 2,4 kΩ liegen in Reihe an U = 16 V", schritte:["Teilspannung an R₁: U₁ = {6,40} V","Teilspannung an R₂: U₂ = {9,60} V"], loesungen:[]},
     {gleichung:"Unbelasteter Spannungsteiler: R₁ = 135 Ω und R₂ = 365 Ω liegen in Reihe an U = 10 V", schritte:["Teilspannung an R₁: U₁ = {2,70} V","Teilspannung an R₂: U₂ = {7,30} V"], loesungen:[]},
-    {gleichung:"Potenziometer mit 50 kΩ an U = 20 V: Der Schleifer teilt es in R₁ = 31 kΩ und R₂ = 19 kΩ", schritte:["Ausgangsspannung an R₂: U₂₀ = {7,60} V"], loesungen:[]},
+    {gleichung:"Unbelasteter Spannungsteiler: R₁ = 31 kΩ und R₂ = 19 kΩ liegen in Reihe an U = 20 V", schritte:["Teilspannung an R₁: U₁ = {12,4} V","Teilspannung an R₂: U₂ = {7,60} V"], loesungen:[]},
     {gleichung:"Für Schnelle – Untersuchung im Heft (wird hier nicht automatisch geprüft)", schritte:[
       "Fall 1: Ein Spannungsteiler soll U = 18 V im Verhältnis 1 zu 3 teilen. Berechnen Sie beide Teilspannungen.",
       "Fall 2: Der Gesamtwiderstand soll 800 Ω betragen. Geben Sie R₁ und R₂ an.",
@@ -65,9 +65,9 @@ const SPIEL={
   ],
 
   // Hilfetexte (Glühbirne) je Stufe
-  hilfe1:"Spannungsteiler: Reihenschaltung, die eine Spannung in Teilspannungen teilt. An jedem Widerstand liegt eine Teilspannung.\nUnbelastet: Am Ausgang ist kein Verbraucher angeschlossen.\nPotenziometer: einstellbarer Widerstand mit drei Anschlüssen. Der Schleifer ist der bewegliche Anschluss, er teilt das Potenziometer in R₁ und R₂.\nDie Teilspannungen verhalten sich wie die Widerstände: U₁ : U₂ = R₁ : R₂.",
-  hilfe2:"Spannungsteilerregel: U₁ = U · R₁ / (R₁ + R₂) und U₂ = U · R₂ / (R₁ + R₂).\nAm Potenziometer ist die Ausgangsspannung die Teilspannung an R₂: U₂₀ = U · R₂ / (R₁ + R₂).\nDie Teilspannungen verhalten sich wie die Widerstände. Bleibt das Verhältnis der Widerstände gleich, bleiben auch die Teilspannungen gleich.",
-  hilfe3:"Spannungsteilerregel: U₁ = U · R₁ / (R₁ + R₂) und U₂ = U · R₂ / (R₁ + R₂).\nAm Potenziometer: U₂₀ = U · R₂ / (R₁ + R₂).\nStehen beide Widerstände in kΩ, kürzt sich die Einheit kΩ. Das Ergebnis hat die Einheit V.\nGeben Sie nur die Zahl mit drei Stellen ein (zum Beispiel 4,75 oder 480), die Einheit steht schon da. Komma oder Punkt sind beide möglich.\nFür Schnelle: Rechnung und Begründung ins Heft, Besprechung in der Sicherung."
+  hilfe1:"Spannungsteiler: Reihenschaltung, die eine Spannung in Teilspannungen teilt. An jedem Widerstand liegt eine Teilspannung.\nUnbelastet: Es ist kein Verbraucher angeschlossen.\nFestwiderstand: Widerstand mit einem festen Wert.\nDie Teilspannungen verhalten sich wie die Widerstände: U₁ : U₂ = R₁ : R₂.",
+  hilfe2:"Spannungsteilerregel: U₁ = U · R₁ / (R₁ + R₂) und U₂ = U · R₂ / (R₁ + R₂).\nDie Teilspannungen verhalten sich wie die Widerstände. Bleibt das Verhältnis der Widerstände gleich, bleiben auch die Teilspannungen gleich.",
+  hilfe3:"Spannungsteilerregel: U₁ = U · R₁ / (R₁ + R₂) und U₂ = U · R₂ / (R₁ + R₂).\nStehen beide Widerstände in kΩ, kürzt sich die Einheit kΩ. Das Ergebnis hat die Einheit V.\nGeben Sie nur die Zahl mit drei Stellen ein (zum Beispiel 4,75 oder 480), die Einheit steht schon da. Komma oder Punkt sind beide möglich.\nFür Schnelle: Rechnung und Begründung ins Heft, Besprechung in der Sicherung."
 };
 /* ======================= ENDE DES INHALTSBLOCKS ===================== */
 </script>

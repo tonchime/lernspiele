@@ -5,7 +5,7 @@ Interaktive Lernspiele für den Mathematikunterricht – direkt im Browser, ohne
 
 | Spiel | Unterrichtsdatum | Schülerlink |
 |---|---|---|
-| Geraden-Check (Mathematik 11AI1: Gleichung und y-Achsenabschnitt zuordnen, Werte und Punkte einsetzen, Werte berechnen; Einstieg vor AB 21 und AB 22 Klausurvorbereitung, nur Vorwissen: b aus der Gleichung, Wert einsetzen, Rechnen mit negativen Zahlen; Claude-Version · v1, aus gemeinsamer Vorlage v8) | 11.12.2026 | https://tonchime.github.io/lernspiele/spiele/2026-12-11-geraden-check/ |
+| Geraden-Check (Mathematik 11AI1: Gleichung und y-Achsenabschnitt zuordnen, Werte und Punkte einsetzen, Werte berechnen; Einstieg vor AB 21 und AB 22, Stunde vom 11.12. auf den 18.12.2026 verschoben, der Ordnername bleibt, damit der Link gleich bleibt; nur Vorwissen: b aus der Gleichung, Wert einsetzen, Rechnen mit negativen Zahlen; Claude-Version · v1, aus gemeinsamer Vorlage v8) | 18.12.2026 | https://tonchime.github.io/lernspiele/spiele/2026-12-11-geraden-check/ |
 | Steigung und Minus (Mathematik 11AI1: Gleichung und Steigung zuordnen, Werte auswählen, Werte berechnen; Einstieg vor AB 20 Schnittwinkel mit der Formel, nur Vorwissen: Steigung aus der Gleichung, Rechnen mit negativen Zahlen, Steigungswinkel; Claude-Version · v1, aus gemeinsamer Vorlage v8) | 07.12.2026 | https://tonchime.github.io/lernspiele/spiele/2026-12-07-schnittwinkel-formel/ |
 | Steigt oder fällt? (Mathematik 11AI1: Gleichung und Verlauf zuordnen, Werte auswählen, Werte berechnen; Einstieg vor AB 18 und AB 19 Orthogonale Geraden, nur Vorwissen zur Steigung mit Vorzeichen; Claude-Version · v1, aus gemeinsamer Vorlage v8) | 04.12.2026 | https://tonchime.github.io/lernspiele/spiele/2026-12-04-orthogonale-geraden/ |
 | Steigung bestimmen (Mathematik 11AI1: Steigungsdreieck und Steigung zuordnen, Steigung erkennen, Steigung berechnen; Einstieg vor AB 16 und AB 17 Steigungswinkel und Schnittwinkel; Claude-Version · v1, aus gemeinsamer Vorlage v8) | 30.11.2026 | https://tonchime.github.io/lernspiele/spiele/2026-11-30-schnittwinkel/ |
@@ -34,7 +34,7 @@ Interaktive Lernspiele für den Mathematikunterricht – direkt im Browser, ohne
 Jedes Spiel hat drei Stufen: Paare zuordnen, Lückentext mit Auswahl aus Liste, Lückentext zum Einschreiben.
 
 ## Übungsseite Lineare Funktionen (Klassenarbeitsvorbereitung)
-Alle elf Mathespiele zu linearen Funktionen vom 02.11. bis 11.12.2026 auf einer Seite, damit die SuS vor der Klassenarbeit üben können (wie die Übungssammlung zu den Termen): https://tonchime.github.io/lernspiele/lineare-funktionen/ (Ordner `lineare-funktionen/`, Claude-Version · v1). Die Seite verlinkt nur die vorhandenen Spiele unter `spiele/`; ein neues Spiel zum Thema wird dort als weitere Kachel ergänzt.
+Alle elf Mathespiele zu linearen Funktionen vom 02.11. bis 18.12.2026 auf einer Seite, damit die SuS vor der Klassenarbeit üben können (wie die Übungssammlung zu den Termen): https://tonchime.github.io/lernspiele/lineare-funktionen/ (Ordner `lineare-funktionen/`, Claude-Version · v1). Die Seite verlinkt nur die vorhandenen Spiele unter `spiele/`; ein neues Spiel zum Thema wird dort als weitere Kachel ergänzt.
 
 ## Ablage
 - Das Spiel im Hauptverzeichnis (`index.html`) ist das Startspiel unter der Hauptadresse.

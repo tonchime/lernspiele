@@ -25,12 +25,12 @@ const SPIEL={
   fach:"Elektrotechnik",
   untertitel:"Spannungsteiler · Brückenspannung · NTC und PTC",
   datum:"2026-12-14",                            // Unterrichtsdatum
-  version:"Claude-Version · v1",                 // sichtbare Versionsmarke oben rechts
+  version:"Claude-Version · v2",                 // sichtbare Versionsmarke oben rechts
   beispielkarten:["NTC","Heißleiter"],           // die zwei Mini-Karten auf der Kachel von Stufe 1
 
   // Stufe 1: Paare zuordnen [linke Karte, passende Karte]
   paare:[
-    ["Heißleiter (NTC)","Widerstand sinkt, wenn die Temperatur steigt"],
+    ["Heißleiter im Spannungsteiler wird wärmer","seine Teilspannung sinkt"],
     ["Kaltleiter (PTC)","Widerstand steigt, wenn die Temperatur steigt"],
     ["Spannungsteiler","teilt die Spannung im Verhältnis der Widerstände"],
     ["Brückenspannung U_AB","Spannung zwischen den Punkten A und B"],
@@ -65,7 +65,7 @@ const SPIEL={
   ],
 
   // Hilfetexte (Glühbirne) je Stufe
-  hilfe1:"Heißleiter (NTC): Je wärmer, desto kleiner der Widerstand.\nKaltleiter (PTC): Je wärmer, desto größer der Widerstand.\nSpannungsteiler: Zwei Widerstände teilen die Spannung im Verhältnis ihrer Widerstände.\nBrückenschaltung: zwei Spannungsteiler, der linke und der rechte Zweig. Die Brückenspannung U_AB liegt zwischen den Punkten A und B in der Mitte der Zweige.\nAbgeglichene Brücke: U_AB = 0 V.\nMaschenregel: In einer Masche ist die Summe aller Spannungen null.",
+  hilfe1:"Heißleiter (NTC): Je wärmer, desto kleiner der Widerstand.\nKaltleiter (PTC): Je wärmer, desto größer der Widerstand.\nSpannungsteiler: Zwei Widerstände teilen die Spannung im Verhältnis ihrer Widerstände. Am kleineren Widerstand liegt die kleinere Teilspannung.\nBrückenschaltung: zwei Spannungsteiler, der linke und der rechte Zweig. Die Brückenspannung U_AB liegt zwischen den Punkten A und B in der Mitte der Zweige.\nAbgeglichene Brücke: U_AB = 0 V.\nMaschenregel: In einer Masche ist die Summe aller Spannungen null.",
   hilfe2:"Jeder Zweig der Brückenschaltung ist ein Spannungsteiler. Spannungsteilerregel: U₁ = U · R₁ / (R₁ + R₂) und U₃ = U · R₃ / (R₃ + R₄).\nMaschenregel in der oberen Masche: U_AB = U₃ − U₁.\nAbgeglichene Brücke: U₃ = U₁, also U_AB = 0 V.\nIm Spannungsteiler liegt am kleineren Widerstand die kleinere Teilspannung.",
   hilfe3:"Spannungsteilerregel: U₁ = U · R₁ / (R₁ + R₂) und U₃ = U · R₃ / (R₃ + R₄). Stehen beide Widerstände in kΩ, kürzt sich die Einheit kΩ.\nMaschenregel in der oberen Masche: U_AB = U₃ − U₁.\nAbgleich: U₃ = U₁. Dann gilt R₁ / R₂ = R₃ / R₄.\nGeben Sie nur die Zahl mit drei Stellen ein (zum Beispiel 2,75 oder 480), die Einheit steht schon da. Komma oder Punkt sind beide möglich.\nFür Schnelle: Rechnung und Begründung ins Heft, Besprechung in der Sicherung."
 };

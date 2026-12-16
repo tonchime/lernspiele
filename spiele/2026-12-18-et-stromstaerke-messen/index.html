@@ -23,32 +23,34 @@
 const SPIEL={
   titel:"Stromstärke messen",                    // Spieltitel
   fach:"Elektrotechnik",
-  untertitel:"Strombegrenzung · Messbereich · Ampere und Milliampere",
+  untertitel:"Anschluss in Reihe · Messbereich · Ampere und Milliampere",
   datum:"2026-12-18",                            // Unterrichtsdatum
-  version:"Claude-Version · v2",                 // sichtbare Versionsmarke oben rechts
+  version:"Claude-Version · v3",                 // sichtbare Versionsmarke oben rechts
   beispielkarten:["Stromstärke I","Einheit Ampere (A)"], // die zwei Mini-Karten auf der Kachel von Stufe 1
 
   // Stufe 1: Paare zuordnen [linke Karte, passende Karte]
   paare:[
     ["Stromstärke I","Einheit Ampere (A)"],
     ["Strombegrenzung","schützt die Bauteile vor zu großer Stromstärke"],
-    ["Strom messen","der Strom fließt durch das Messinstrument"],
+    ["Strommessung in Reihe","zeigt den Strom, der durch das Bauteil fließt"],
+    ["Strommessung parallel","Kurzschluss: Das Messinstrument wird zerstört"],
     ["Beginn der Messung","größten Messbereich einstellen"],
-    ["Skala 0 … 100","für die Messbereiche 10 mA und 1 A"],
-    ["Zwei Widerstände parallel","der Gesamtstrom ist die Summe der Teilströme"]
+    ["Skala 0 … 100","für die Messbereiche 10 mA und 1 A"]
   ],
 
   // Stufe 2: Zeilen mit Auswahllisten [Zeile, grauer Hinweis rechts (optional)]
   stufe2:[
     ["Die Strombegrenzung wird [*vor|nach] dem Aufbau der Schaltung eingestellt","Schutz der Bauteile"],
+    ["Das Strommessinstrument wird [*in Reihe|parallel] zum Bauteil angeschlossen","Anschluss"],
+    ["Das Spannungsmessinstrument wird [in Reihe|*parallel] zum Bauteil angeschlossen","Anschluss"],
+    ["Der Widerstand des Strommessinstruments ist sehr [*klein|groß]","Messinstrument"],
+    ["Strommessinstrument parallel zur Spannungsquelle: Es fließt ein sehr [kleiner|*großer] Strom","Kurzschluss"],
     ["Messbereich 1 A, der Zeiger steht auf 35 der Skala 0 … 100","Werte"],
     ["Messwert: I = [0,0350 A|*0,350 A|3,50 A]"],
     ["Messbereich 10 mA, der Zeiger steht auf 68 der Skala 0 … 100","Werte"],
     ["Messwert: I = [0,68 mA|*6,80 mA|68,0 mA]"],
-    ["0,2 A sind [2,00 mA|20,0 mA|*200 mA]","Milli"],
-    ["45 mA sind [*0,045 A|0,45 A|4,50 A]","Milli"],
-    ["Ein Widerstand R = 470 Ω liegt an U = 9,4 V. Das Strommessinstrument zeigt [2,00 mA|*20,0 mA|200 mA]","erwarteter Wert"],
-    ["Zwei Widerstände liegen parallel: Durch R₁ fließen 30 mA, durch R₂ 45 mA. Der Gesamtstrom beträgt [15,0 mA|*75,0 mA|1,35 A]","Knotenpunktregel"],
+    ["0,7 A sind [7,00 mA|70,0 mA|*700 mA]","Milli"],
+    ["Ein Widerstand R = 470 Ω liegt an U = 18,8 V. Das Strommessinstrument zeigt [4,00 mA|*40,0 mA|400 mA]","erwarteter Wert"],
     ["Fehlersuche: Ein Strommessinstrument zeigt 0,06 A. Notiert wurden 6 mA. Richtig sind [0,60 mA|*60,0 mA|600 mA]","typischer Fehler"]
   ],
 
@@ -57,20 +59,20 @@ const SPIEL={
     {gleichung:"Messbereich 1 A, der Zeiger steht auf 42 der Skala 0 … 100", schritte:["Messwert I = {0,420} A","Das sind {420} mA"], loesungen:[]},
     {gleichung:"Messbereich 10 mA, der Zeiger steht auf 85 der Skala 0 … 100", schritte:["Messwert I = {8,50} mA"], loesungen:[]},
     {gleichung:"Ein Widerstand R = 390 Ω liegt an U = 19,5 V", schritte:["Das Strommessinstrument zeigt I = {50,0} mA"], loesungen:[]},
-    {gleichung:"Drei Widerstände liegen parallel. Es fließen I₁ = 12 mA, I₂ = 25 mA und I₃ = 48 mA", schritte:["Gesamtstrom I = {85,0} mA"], loesungen:[]},
+    {gleichung:"Ein Strommessinstrument liegt in Reihe mit einem Widerstand. Durch den Widerstand fließen 64 mA", schritte:["Das Strommessinstrument zeigt I = {64,0} mA"], loesungen:[]},
     {gleichung:"Umrechnen", schritte:["0,135 A = {135} mA","620 mA = {0,620} A"], loesungen:[]},
     {gleichung:"Für Schnelle – Untersuchung im Heft (wird hier nicht automatisch geprüft)", schritte:[
       "Fall 1: Ein Widerstand von 600 Ω liegt an U = 18 V. Berechnen Sie die Stromstärke.",
-      "Fall 2: An U = 18 V wird ein Widerstand von 60 Ω angeschlossen. Berechnen Sie die Stromstärke, die ohne Strombegrenzung fließt.",
+      "Fall 2: Ein Strommessinstrument hat den Widerstand 0,5 Ω. Es wird direkt an U = 18 V angeschlossen. Berechnen Sie die Stromstärke, die ohne Strombegrenzung fließt.",
       "Transfer: Die Strombegrenzung steht auf 0,15 A. Was geschieht in Fall 1, was in Fall 2? Begründen Sie im Heft.",
-      "Weiterführend: Welche Spannung liegt in Fall 2 am Widerstand, wenn nur 0,15 A fließen?"
+      "Weiterführend: Welche Spannung liegt in Fall 2 am Strommessinstrument, wenn nur 0,15 A fließen?"
     ], loesungen:[]}
   ],
 
   // Hilfetexte (Glühbirne) je Stufe
-  hilfe1:"Stromstärke: Formelzeichen I, Einheit Ampere (A).\nStrombegrenzung: Das Netzgerät lässt höchstens die eingestellte Stromstärke fließen. So werden die Bauteile geschützt.\nStrommessung: Der Strom muss durch das Messinstrument fließen.\nMessregel: Zu Beginn der Messung den größten Messbereich einstellen.\nParallelschaltung: Die Teilströme addieren sich zum Gesamtstrom.",
-  hilfe2:"Der Endwert der Skala steht für den Messbereich. Skala 0 … 100: Im Messbereich 10 mA steht der Endwert 100 für 10 mA, im Messbereich 1 A für 1 A.\n1 A = 1000 mA.\nOhmsches Gesetz: I = U / R.\nKnotenpunktregel: I = I₁ + I₂.",
-  hilfe3:"Der Endwert der Skala steht für den Messbereich.\n1 A = 1000 mA.\nOhmsches Gesetz: I = U / R.\nKnotenpunktregel: I = I₁ + I₂ + I₃.\nGeben Sie nur die Zahl mit drei Stellen ein (zum Beispiel 2,75 oder 480), die Einheit steht schon da. Komma oder Punkt sind beide möglich.\nFür Schnelle: Rechnung und Begründung ins Heft, Besprechung in der Sicherung."
+  hilfe1:"Stromstärke: Formelzeichen I, Einheit Ampere (A).\nStrombegrenzung: Das Netzgerät lässt höchstens die eingestellte Stromstärke fließen. So werden die Bauteile geschützt.\nStrommessung: Das Messinstrument wird in Reihe angeschlossen. Der Strom fließt durch das Bauteil und durch das Messinstrument.\nDas Strommessinstrument hat einen sehr kleinen Widerstand. Parallel angeschlossen wirkt es wie eine Leitung.\nMessregel: Zu Beginn der Messung den größten Messbereich einstellen.",
+  hilfe2:"Strommessinstrument: in Reihe anschließen. Sein Widerstand ist sehr klein, es wirkt wie eine Leitung.\nSpannungsmessinstrument: parallel anschließen.\nDer Endwert der Skala steht für den Messbereich. Skala 0 … 100: Im Messbereich 10 mA steht der Endwert 100 für 10 mA, im Messbereich 1 A für 1 A.\n1 A = 1000 mA.\nOhmsches Gesetz: I = U / R.",
+  hilfe3:"Der Endwert der Skala steht für den Messbereich.\n1 A = 1000 mA.\nOhmsches Gesetz: I = U / R.\nIn Reihe fließt durch das Messinstrument derselbe Strom wie durch das Bauteil.\nGeben Sie nur die Zahl mit drei Stellen ein (zum Beispiel 2,75 oder 480), die Einheit steht schon da. Komma oder Punkt sind beide möglich.\nFür Schnelle: Rechnung und Begründung ins Heft, Besprechung in der Sicherung."
 };
 /* ======================= ENDE DES INHALTSBLOCKS ===================== */
 </script>

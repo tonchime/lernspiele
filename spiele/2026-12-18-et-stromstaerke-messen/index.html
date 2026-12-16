@@ -25,7 +25,7 @@ const SPIEL={
   fach:"Elektrotechnik",
   untertitel:"Anschluss in Reihe · Messbereich · Ampere und Milliampere",
   datum:"2026-12-18",                            // Unterrichtsdatum
-  version:"Claude-Version · v3",                 // sichtbare Versionsmarke oben rechts
+  version:"Claude-Version · v4",                 // sichtbare Versionsmarke oben rechts
   beispielkarten:["Stromstärke I","Einheit Ampere (A)"], // die zwei Mini-Karten auf der Kachel von Stufe 1
 
   // Stufe 1: Paare zuordnen [linke Karte, passende Karte]
@@ -63,9 +63,9 @@ const SPIEL={
     {gleichung:"Umrechnen", schritte:["0,135 A = {135} mA","620 mA = {0,620} A"], loesungen:[]},
     {gleichung:"Für Schnelle – Untersuchung im Heft (wird hier nicht automatisch geprüft)", schritte:[
       "Fall 1: Ein Widerstand von 600 Ω liegt an U = 18 V. Berechnen Sie die Stromstärke.",
-      "Fall 2: Ein Strommessinstrument hat den Widerstand 0,5 Ω. Es wird direkt an U = 18 V angeschlossen. Berechnen Sie die Stromstärke, die ohne Strombegrenzung fließt.",
-      "Transfer: Die Strombegrenzung steht auf 0,15 A. Was geschieht in Fall 1, was in Fall 2? Begründen Sie im Heft.",
-      "Weiterführend: Welche Spannung liegt in Fall 2 am Strommessinstrument, wenn nur 0,15 A fließen?"
+      "Fall 2 (nicht zulässig): Ein Strommessinstrument mit dem Widerstand 0,5 Ω wird direkt an U = 18 V angeschlossen. Berechnen Sie die Stromstärke, die dann fließen würde.",
+      "Transfer: Begründen Sie im Heft, warum der Anschluss in Fall 2 nicht zulässig ist.",
+      "Weiterführend: Das Strommessinstrument soll die Stromstärke aus Fall 1 messen. Beschreiben Sie im Heft, wie Sie es anschließen."
     ], loesungen:[]}
   ],
 
